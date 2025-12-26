@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Breast Cancer Detection</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #6f42c1;
+            color: white;
+            padding-top: 30px;
+        }
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #59339d;
+        }
+        .card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar">
+            <h4>🩺 BC Detection</h4>
+           <a href="/">Prediction</a>
+           <a href="/model">Model Info</a>
+           <a href="/about">About</a>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-4">
+
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h2 class="text-center mb-3">
+                        Breast Cancer Prediction
+                    </h2>
+                    <p class="text-center text-muted">
+                        Logistic Regression Based Medical Decision System
+                    </p>
+
+                    <form method="POST">
+                        <div class="row">
+                            {% for i in range(30) %}
+                            <div class="col-md-6 mb-2">
+                                <input type="number" step="any" class="form-control"
+                                       name="f{{i}}" placeholder="Feature {{i+1}}" required>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <button type="button" class="btn btn-secondary" onclick="fillSample()">
+                                Fill Sample Data
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                Predict
+                            </button>
+                        </div>
+                    </form>
+
+                    {% if prediction %}
+                    <div class="alert alert-info text-center mt-4">
+                        <h4>Prediction Result</h4>
+                        <strong>{{ prediction }}</strong>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function fillSample() {
+    const sample = [
+        17.99, 10.38, 122.8, 1001, 0.1184, 0.2776, 0.3001,
+        0.1471, 0.2419, 0.07871, 1.095, 0.9053, 8.589,
+        153.4, 0.006399, 0.04904, 0.05373, 0.01587,
+        0.03003, 0.006193, 25.38, 17.33, 184.6, 2019,
+        0.1622, 0.6656, 0.7119, 0.2654, 0.4601, 0.1189
+    ];
+
+    document.querySelectorAll("input").forEach((input, i) => {
+        input.value = sample[i];
+    });
+}
+</script>
+
+</body>
+</html>
